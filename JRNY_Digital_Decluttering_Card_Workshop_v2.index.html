@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Decluttering Card Workshop</title>
+<style>
+:root{
+  --bg:#f4fbfa; --ink:#202a2a; --muted:#687575; --card:#ffffff;
+  --line:#d8e8e6; --accent:#007f7b; --accent2:#11a6a0;
+  --teal:#007f7b; --teal-light:#e5f6f4;
+  --coral:#ef6b63; --coral-light:#fff0ee;
+  --yellow:#f4c84a; --yellow-light:#fff8df;
+  --lilac:#8d7bbd; --lilac-light:#f3effb;
+  --green:#27865b; --greenbg:#e9f7ef; --future:#765aa5; --futurebg:#f2edfa;
+  --shadow:0 18px 48px rgba(0,91,88,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+radial-gradient(circle at 8% 8%,rgba(244,200,74,.22),transparent 22%),
+radial-gradient(circle at 92% 12%,rgba(239,107,99,.18),transparent 24%),
+radial-gradient(circle at 50% 100%,rgba(0,127,123,.12),transparent 32%),
+linear-gradient(145deg,#f7fcfb 0%,#f1faf9 55%,#f7f3fc 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.app{max-width:1180px;margin:auto;padding:32px 22px 60px}
+header{text-align:center;margin-bottom:28px;position:relative}
+header:after{content:"";display:block;width:72px;height:7px;border-radius:10px;margin:18px auto 0;
+background:linear-gradient(90deg,var(--teal) 0 34%,var(--coral) 34% 67%,var(--yellow) 67% 100%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--muted);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,58px);line-height:1.02;margin:8px 0 12px;
+background:linear-gradient(100deg,#006f6c 10%,#008f8a 48%,#ef6b63 85%);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:720px;margin:auto;color:var(--muted);font-size:16px;line-height:1.6}
+.panel{background:rgba(255,253,249,.82);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+h2{font-family:Georgia,serif;margin:0 0 8px;font-size:30px;color:#163f3d}
+.small{color:var(--muted);font-size:14px;line-height:1.5}
+.name-row{display:flex;gap:10px;margin:20px 0 24px}
+input[type=text]{flex:1;border:1px solid var(--line);background:#fff;padding:14px 16px;border-radius:14px;font-size:16px;outline:none}
+input[type=text]:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(17,166,160,.16)}
+.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:700;cursor:pointer;font-size:14px;transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(0,127,123,.18)}
+.btn.secondary{background:var(--yellow-light);color:#66520d}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0 24px}
+.category{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;transition:.18s}
+.category:hover{border-color:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,127,123,.10)}
+.category:nth-child(4n+1){--cat:var(--teal);--catbg:var(--teal-light)}
+.category:nth-child(4n+2){--cat:var(--coral);--catbg:var(--coral-light)}
+.category:nth-child(4n+3){--cat:#d39d00;--catbg:var(--yellow-light)}
+.category:nth-child(4n+4){--cat:var(--lilac);--catbg:var(--lilac-light)}
+.category.selected{border:2px solid var(--cat);background:var(--catbg)}
+.category.selected .check{background:var(--cat);border-color:var(--cat)}
+/* selected category styling is defined by the accent variants above */
+.category .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.category-title{font-weight:800;font-size:16px}
+.count{font-size:12px;color:var(--muted);white-space:nowrap}
+.check{width:21px;height:21px;border:1px solid #c8c1b7;border-radius:7px;display:grid;place-items:center;flex:none}
+.category.selected .check{color:#fff}
+.category.audit{grid-column:1/-1;background:linear-gradient(110deg,#e5f6f4 0%,#fff8df 48%,#fff0ee 100%);
+border:2px solid var(--teal);box-shadow:0 10px 28px rgba(0,127,123,.10)}
+.category.audit .category-title{font-size:18px;color:#075f5c}
+.category.audit .count{color:#075f5c;font-weight:700}
+.category.audit .audit-note{margin-top:7px;color:#536563;font-size:13px;line-height:1.45}
+.category.audit .check{border-color:var(--teal)}
+.category.selected .check:after{content:"✓";font-size:14px}
+.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.progress-wrap{margin-bottom:22px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
+.progress{height:9px;background:#dcebea;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--teal),#11a6a0,var(--coral));width:0%;transition:.25s}
+.session-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.pile-pill{background:var(--teal-light);color:var(--teal);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid #c6e8e5}
+.card-area{display:flex;justify-content:center;margin:18px 0 24px;perspective:1200px}
+.card{width:min(720px,100%);min-height:430px;position:relative}
+.card-inner{position:relative;min-height:430px}
+.face{position:relative;min-height:430px;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow);padding:46px;display:flex;flex-direction:column;justify-content:center}
+.front{background:linear-gradient(145deg,#ffffff,#eaf8f6);border-top:7px solid var(--teal)}
+.card-description{font-size:16px;line-height:1.7;color:#485b59;margin:0;max-width:620px}
+.no-flip{transform:none!important}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;opacity:.65;margin-bottom:14px}
+.card h3{font-family:Georgia,serif;font-size:34px;line-height:1.12;margin:0 0 18px}
+.card p{font-size:16px;line-height:1.65;margin:0}
+.tap{margin-top:28px;font-size:12px;opacity:.55}
+.decision{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.select-btn{min-width:180px;padding:15px 22px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+.select-btn.yes{background:var(--coral-light);border-color:#f0aaa5;color:#c84f48}
+.select-btn.no{background:#f7f2ed;color:#746d64}
+.select-btn.selected{box-shadow:0 0 0 4px rgba(239,107,99,.16)}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.summary-col{border-radius:20px;padding:22px;border:1px solid var(--line)}
+.summary-col.live{background:var(--teal-light);border-color:#c7e8e5;position:relative}
+.summary-col.live:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:20px 0 0 20px;background:var(--teal)}
+.summary-col.future{background:var(--lilac-light);border-color:#ddd3ef;position:relative}
+.summary-col.future:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:20px 0 0 20px;background:var(--lilac)}
+.summary-col h3{margin:0 0 5px;font-size:20px}
+.summary-col p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.summary-card{background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:14px;margin:9px 0}
+.summary-card strong{display:block;margin-bottom:5px}
+.summary-card span{font-size:13px;color:#666;line-height:1.45}
+.summary-category{display:block;font-weight:700;color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.summary-description{margin:7px 0 0;font-size:13px;line-height:1.55;color:#566461}
+.reflection{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.reflection textarea{width:100%;min-height:120px;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;resize:vertical}
+@media(max-width:700px){
+ .app{padding:22px 14px 40px}.panel{padding:18px}.card{min-height:460px}.card-inner,.face{min-height:460px}.face{padding:30px}.card h3{font-size:28px}
+ .summary-grid{grid-template-columns:1fr}.name-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="eyebrow">JRNY — Interactive workshop artifact</div>
+  <h1>Digital Decluttering<br>& Detoxing</h1>
+  <div class="subtitle">Choose the piles you want to explore. Flip each card, decide whether you want to try it, and finish with a personalized action plan.</div>
+</header>
+
+<section id="setup" class="panel">
+  <h2>Choose your piles</h2>
+  <div class="small">Each participant can select the categories they want to go through. You’ll see every card in the selected piles one at a time.</div>
+  <div class="name-row">
+    <input id="participant" type="text" placeholder="Participant name (optional)">
+  </div>
+  <div id="categories" class="category-grid"></div>
+  <div class="controls">
+    <div class="small" id="selectedCount">0 piles selected</div>
+    <div>
+      <button class="btn ghost" id="allBtn">Select all</button>
+      <button class="btn primary" id="startBtn" disabled>Start flipping →</button>
+    </div>
+  </div>
+</section>
+
+<section id="session" class="panel hidden">
+  <div class="session-head">
+    <div>
+      <div class="eyebrow">Your card round</div>
+      <h2 id="pileName">Pile</h2>
+    </div>
+    <div class="pile-pill" id="pileCounter">Pile 1 of 1</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span id="cardMeta">Card 1 of 10</span><span id="chosenMeta">0 selected</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <div class="card-area">
+    <div class="card" id="card" aria-label="Action card">
+      <div class="card-inner no-flip">
+        <div class="face front">
+          <div class="kicker" id="frontKicker">Category</div>
+          <h3 id="frontTitle">Task</h3>
+          <p id="frontDescription" class="card-description"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="decision">
+    <button class="select-btn no" id="skipBtn">Not for me</button>
+    <button class="select-btn yes" id="selectBtn">✓ Select this</button>
+  </div>
+  <div class="hint">Choose whether you want to try this action, then continue to the next card.</div>
+</section>
+
+<section id="summary" class="panel hidden">
+  <div class="eyebrow">Your personalized plan</div>
+  <h2 id="summaryTitle">Action plan</h2>
+  <div class="small">These are the cards you selected. “Do This Live” is for actions you can work on during the session. “Future Habit” is for behaviors you want to build over time.</div>
+  <div class="summary-grid">
+    <div class="summary-col live">
+      <h3>DO THIS LIVE</h3>
+      <p id="liveCount">0 selected</p>
+      <div id="liveList"></div>
+    </div>
+    <div class="summary-col future">
+      <h3>FUTURE HABIT</h3>
+      <p id="futureCount">0 selected</p>
+      <div id="futureList"></div>
+    </div>
+  </div>
+  <div class="reflection">
+    <strong>Live reflection</strong>
+    <div class="small">What stood out? What do you want to make easier, calmer, or more intentional?</div>
+    <textarea id="reflectionText" placeholder="Write your notes here…"></textarea>
+  </div>
+  <div class="controls" style="margin-top:18px">
+    <button class="btn ghost" id="backSetup">Start another participant</button>
+    <button class="btn primary" id="printBtn">Print / Save plan</button>
+  </div>
+</section>
+</div>
+
+<script>
+const cards = [{"category": "Reflection & Design", "task": "Initial Reflection", "description": "Reflect on time wasters or stress creators inflators - Make a note of everything in your digital life that is taking up space in your brain and causing you to feel stressed. Is there anything you missed?", "when": "Reflection", "displayCategory": "Reflection & Design"}, {"category": "Declutter documents", "task": "Store and backup everything", "description": "Before you do anything else, make sure your files are backed up.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "“Audit” your folders and files", "description": "Do a simple sweep of folders and files to see where they’re saved and how they’re organized and reorganize anything that can be recorganized for faster access in the future", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Delete files you no longer want", "description": "Delete files you no longer want, including duplicates. If the idea of digging through some or all of your files seems overwhelming, move them to a folder called “To File,” and go through them gradually.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Set a folder system", "description": "Re-organize your folder system, using a simple hierarchy. It can help to draw out your folder hierarchy on paper. If you have several documents of a certain type, make a folder for them, for example “Taxes” or “Scripts.” If it helps, break down your categories further with sub-folders.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Empty your desktop and downloads folder", "description": "Saving files to your computer’s desktop is the equivalent of scattering a pile of papers over your physical desk, making it harder to find what you need when you need it. Move files off the desktop to a folder, or delete them. Motivate yourself to keep your desktop clear by adding a cool wallpaper", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Set file naming systems", "description": "Settle on a standard file naming system for certain folders so that everything is easy to find.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Save files in the right place", "description": "Always save files into their relevant folder, so they’re easy to find and don’t end up lost.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter documents", "task": "Clear out space", "description": "If you're running low on storage, Windows’s built-in Disk Cleanup tool can find and wipe unneeded files and for Mac OS search  “storage management”. Move or delete downloads and temporary files to clear up space.", "when": "Do this live", "displayCategory": "Documents"}, {"category": "Declutter email", "task": "Declare inbox bankruptcy", "description": "If your inbox is enormous, accept you won’t read all of those emails, and declare “inbox bankruptcy”. This means archiving all messages, so you no longer see a full inbox when you open email. To do this in Gmail, check “Select all,” then, click “Select all [number of your emails] conversations in ‘Inbox,’” then click on the downward-pointing arrow to “Archive.”", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Unsubscribe", "description": "If you no longer want to receive emails from a product, campaign, organization, etc., just unsubscribe.  Set a few criteria to decide when to unsubscribe. For example: I never read their emails, what they send is no longer relevant, they sell products (too tempting), or I get too many emails from them. Each new unread adds to the mental weight of digital clutter.", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Stop using email a to-do list", "description": "Try to move away from using email as your default to-do list by using this Inbox Zero strategy. Respond to or forward emails you can take care of right away, and add emails that are more involved as a task on your to-do list that you get to later. Then, archive the email so it’s out of your inbox. You can use Todoist as tasks using the plug-in for Gmail.", "when": "Future habit", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Check email periodically, not constantly", "description": "Check emails in designated blocks of time throughout the day, rather than keeping your email open all the time. This way you can concentrate and focus on deep work. As Cal Newport says “If I organize my life in such a way that I get lots of long, consecutive, uninterrupted time-chunks, I can write novels. [If I instead get interrupted a lot] what replaces it? Instead of a novel that will be around for a long time … there is a bunch of e-mail messages that I have sent out to individual persons.” use features in gmail's boomerang like the PAUSE button to help you", "when": "Future habit", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Create filters", "description": "Email clients have filters or rules that allow you to automatically file emails to a folder, skip your inbox, never go to spam, etc. Use filters to help you time block and task batch how you respond to email. For example, if you want to check emails relating to new job opportunities in one block of time, filter job notification emails to skip the inbox and go directly to a folder, and then check that folder at a particular time during the day or week.", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Email less", "description": "The more email you send, the more email you get. Some emails simply don’t need a response, or as rapid a response as you think. And some issues are easier to resolve over the phone or in a meeting than in an email. Build a reputation as someone who responds to emails well, rather than quickly.", "when": "Future habit", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Create a plan and audit your email", "description": "Outline what your ideal inbox would look like. Then, create folders accordingly. Don’t forget to delete any old, dusty folders! Here are some of our favourite ways to use folders By deadline or by action or By category. Also ask yourself are there folders that you haven’t opened in years?", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Free up space in your Gmail account", "description": "Enormous attachments can clog up your inbox but it’s easy to find and purge them. Open up Gmail in a desktop browser, then click the down arrow at the right of the search bar. Tick “has attachment”, then click Search to view all emails with attachments. Optionally, you can specify a size limit, to show only the very largest messages; annoyingly, though, to remove an attachment from your inbox you have to delete the whole message.", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter email", "task": "Set up canned responses", "description": "Canned responses are another one of the best email inventions ever. If you’re using Gmail, this Gmail Labs add-on builds email templates into your “Compose New Email” pop-up. Make a conscious effort to set up, at the bare minimum, a fill-in-the-blank skeleton template for any email I’m going to be sending more than once", "when": "Do this live", "displayCategory": "Email"}, {"category": "Declutter phone", "task": "Make your home screen boring", "description": "Remove social media, news, shopping and entertainment apps from your first home screen. Keep only tools you intentionally use; search for tempting apps when you truly want them. The extra friction makes opening them a conscious choice.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Use one app for each purpose", "description": "Find your favorite app for each purpose — read-it-later, to-do list, podcast, etc. If you have more than one for the same purpose, move the information from the app you’ve decided not to use to the one you’re going to use (e.g. podcast subscriptions, tasks lists). Delete the unnecessary app.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Organize your smartphone", "description": "Sort your apps into folders and move the most addictive apps on the second or third screen of your smartphone. Making it just slightly harder to access an app gives you a moment to think about whether you really want to say, check your email, right now.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Move files off your smartphone", "description": "Move old notes, photos and voice memos off your computer and into appropriate folders on your computer. For example, I have a note where I write down my favorite quotes. I move these to my computer from time to time and then delete them in the note.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Audit permissions on your mobile apps", "description": "Even if there’s plenty of space free on your smartphone, it’s a good idea to keep an eye on which apps can access your personal information, or do costly things such as make phone calls or send text messages. On iOS you can easily check which apps have access to what under Settings > Privacy. To audit the permissions used by a specific app, open Settings, scroll down and tap on its name. Android users meanwhile can go to Settings > Apps, then tap the cogwheel icon to access App Permissions. Here you’ll see a breakdown of permission types – such as Calendar, Camera, Contacts and so forth. Tap on any one to see which apps have access to those permissions; you can revoke permissions by tapping the switch next to an app’s name.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Buy an old phone", "description": "Get a \"dumb\" watch, not a smart phone. An old-fashioned watch will give you one less reason to constantly check your phone.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "No device-nights", "description": "Pamper yourself after 9 pm. Run a hot bath, watch a movie or read a book. Take that time you’d normally spend catching up on the day’s news and spend it on taking care of yourself.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Don’t Charge Your Phone for a Few Days", "description": "A few days of not charging your phone is going to feel like a breath of fresh air especially if you also recharge with a short staycation or a holiday. Once you come back to your phone, you’ll be refreshed and relaxed, so enjoy the time you have without it.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Mobile distancing", "description": "Refrain from holding your device in your hand or keeping it in your pocket when it’s not in use. Store it out of sight elsewhere or leave your phone at home", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Charge your phone outside arm's reach", "description": "Create a permanent charging home outside the bed area—ideally outside the bedroom. Use a separate alarm clock if needed. Make reaching for the phone after lights-out and immediately on waking less automatic.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "No device-mornings", "description": "Refrain from using any of your devices during the first hour after you wake up in the morning. If your smartphone is also your alarm clock, treat it as such. Turn it completely off as soon as it’s sounded your morning wake-up.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Don't check while waiting", "description": "Refrain from using your devices while driving, on public transportation or in taxis. Refrain from using your devices while waiting in line — any kind of line. Refrain from using while waiting for something to begin, such as a movie, a play, a concert or a social interaction. Make your bathroom a tech-free zone.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Do a notification zero-base reset", "description": "Turn off every non-human, non-urgent notification by default, then add back only the few alerts that genuinely deserve to interrupt you. Keep calls/messages from important people; remove badges, promotional alerts, breaking-news pushes and engagement notifications.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Move messages to Archive and Unlock", "description": "Audit your whatsapp messages and see which threads you want to disconnect from and move them to the unlock feature in WhatsApp or to archived. If you can removeyourself from certain groups entirely if that is better for you in the long run", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Create a 'capture less' rule", "description": "AI and save-for-later tools make it effortless to collect links, summaries, screenshots and notes. Before saving something, ask: 'What will I do with this, and when?' If there is no answer, don't capture it.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Create Focus modes for different parts of your day", "description": "Set separate Work, Personal, Sleep and Deep Focus modes so only the people and apps relevant to that context can reach you. Schedule them automatically instead of relying on willpower.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Separate creation from consumption", "description": "If you need social media for work or creativity, define what you are going there to do before opening it: post, reply, research or message. Finish that action and leave rather than automatically entering the feed.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Add friction with a blocking app", "description": "Apps like One Sec, Opal or Freedom add a short pause, breathing prompt, or blocked window before you can open your most tempting apps. The goal isn't to make it impossible, just slower than an unconscious reflex.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Close old, dormant accounts", "description": "Use a tool like Have I Been Pwned to see which old accounts tied to your email have been part of a data breach, and a service like JustDeleteMe to find direct links to close accounts you no longer use. Fewer live accounts means less of your data sitting around and less to secure.", "when": "Future habit", "displayCategory": "Phone"}, {"category": "Declutter phone", "task": "Turn on two-factor authentication properly", "description": "Enable 2FA on your email, banking, and social accounts using an authenticator app or passkey rather than SMS, which is the weakest option. Do this once for your most important accounts rather than leaving it as an ongoing background worry.", "when": "Do this live", "displayCategory": "Phone"}, {"category": "Declutter social media", "task": "Audit pickups, notifications and top apps—not only total hours", "description": "Open your weekly Screen Time/Digital Wellbeing report. Identify your three biggest attention drains: the apps consuming the most time, triggering the most pickups, or sending the most notifications. Pick one metric to reduce next week.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Social media usage apps", "description": "Download a Phone Usage App and Limit Yourself to 1-2 Hours a Day. These are apps that tracks how much you use your phone and shows you how much you actually use it. It can also help you try to lower the time you spend on the phone.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Unfriend and Unfollow", "description": "“Hide,” unfollow, or even unfriend people on social media. Ppeople you are close to but for some reason their posts bring you down when they pop up on your feed. Reflect and anyone who does not make you feel empowered, informed, or inspired consider if you still want to follow them.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "“Eradicate” your feed", "description": "You can also avoid getting sucked into Facebook’s feed by blocking it with the News Feed Eradicator plugin for Chrome or Mozilla, which replaces it with an inspiring quote.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Schedule time to go on social media", "description": "If you want or need to use social media, schedule time to use it. This flips the way we usually use these tools, to fill unscheduled time. This method helps you set limits for yourself.", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Clean up your feeds", "description": "So you’ve streamlined your email – what about your Facebook feed? Next time you see a low-quality post, click the dropdown arrow at its top right and select “Hide post”; this removes the post from your timeline, and tells Facebook you don’t want to see similar content in the future.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Off the grid", "description": "Take a social media “fast” or break. Don't log into your favorite social media account for a full day at least twice a month. Break away from all things digital for 24 hours a week or for 4 hour chunks of the day. If you can’t make it 24 hours, start smaller. The break may not digitally declutter your files or computer, but it will declutter your digital habits and give you time to think about how you use digital tools. Are they adding value to your life? Are they encouraging your best work and relationships? Could you change your approach for improvement?", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Aeroplane Mode", "description": "Use Focus mode to pause distracting apps during deep work, reading, exercise or family time. Start with one protected 60–90 minute block each day.", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Create an emergency bypass rule", "description": "Decide who must always be able to reach you—family, caregiver, key colleague—and allow only those contacts through Focus/Do Not Disturb. This makes switching off feel safer without leaving everything on.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Reflect on time wasters", "description": "Reflect on Facebook Time-Wasters – Join fewer groups, play fewer games, poke fewer people, and chat less. If there is a website that is particularly addictive for you, sign up for Net Nanny or another service that prevents you from accessing it. Also remove unwanted apps", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Reflect on phone checking impulses", "description": "Pay attention to and internally note every time you feel the impulse or hear the thought to check one of your devices or computer. When you notice this, ask yourself, “Am I checking out of habit?” and “Is this checking necessary right now?” If the answer is “Habit” or “Not Necessary,” then repeat to yourself “Stop” and do just that. Simultaneously, designate three times in the day when you are allowed to check your device, whether necessary or not.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "No tech around people", "description": "Refrain from any tech use when socializing or otherwise interacting with people. This includes everyone", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Create phone parking spots", "description": "Choose physical places where phones live during meals, conversations, focused work and family time. Make 'where the phone goes' a default environmental rule rather than a repeated decision.", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Don't check while working", "description": "Refrain from immediately using the internet to research non-work-related information that you have forgotten or want to know", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Tech-free zones", "description": "Make your bedroom a tech-free zone. Remove all devices and computers and refrain from using in the room or area where you sleep OR have a phone free room in the house", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Deactivate social media", "description": "Are tere any facebook, instagram, linkedin or tiktok accounts that you want to deactivate and go off the grid entirely knowing thatdoom scrolling on these apps is not adding anything except stress or wasted times for more important things you want to try in life?", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Tech-free time/vacation/weekend", "description": "Make time for periods of digital detox, and write them down as you would any other appointment. Commit to going tech-free on your next vacation, except when a specific matter, perhaps work related, absolutely requires tech access. Make a list of things you enjoy doing and bring these ideas in when you go tech-free. Also consider follow inspiring accounts or joining positive groups", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Use grayscale during vulnerable hours", "description": "Schedule grayscale at night—or during your highest-scroll hours—to make the screen less visually stimulating and create a clear cue that the day is winding down.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Have fun & don't share it", "description": "Get into the habit of not documenting and not broadcasting all of what you do privately to the rest of your network", "when": "Future habit", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Remove short-form video from your default routine", "description": "Choose whether Reels, Shorts or TikTok genuinely add value. If they are your main source of unplanned screen time, remove the app, log out, or access it only from a browser during a scheduled window.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Turn off algorithmic recommendations where possible", "description": "Stop letting the algorithm decide what you consume. On Instagram, browse through Following/Favorites instead of Home, Reels or Explore. On TikTok, use Following, reduce unwanted topics, filter keywords and reset your For You recommendations. Where available, turn personalized feeds off completely.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Create an automatic digital sunset", "description": "Schedule Bedtime/Sleep mode to activate before sleep: Do Not Disturb on, distracting apps paused, screen dimmed or grayscale, and only emergency contacts allowed through.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Declutter social media", "task": "Turn off autoplay", "description": "Disable autoplay for videos in your social apps' settings. Autoplay is one of the main mechanisms that turns “checking one thing” into an hour.", "when": "Do this live", "displayCategory": "Social Media"}, {"category": "Decluttering Computer", "task": "Uninstall any software you don’t need", "description": "Look at all the softwares installed on your laptop and uninstall any that you don’t need. Not only will this give you more valuable storage space, but it is likely to improve the speed of the computer.", "when": "Do this live", "displayCategory": "Computer"}, {"category": "Decluttering Computer", "task": "Audit your AI tool sprawl", "description": "List the AI assistants, note-takers, image tools and productivity apps you have tried. Keep the ones that solve a recurring problem; cancel or delete the rest so experimentation does not become another layer of digital clutter and subscriptions.", "when": "Do this live", "displayCategory": "Computer"}, {"category": "Decluttering Computer", "task": "Don’t put up with unstable wifi any more", "description": "Flaky wi-fi slows us down enormously – and yet we tend to put up with it way longer than we have to, continuously rebooting our routers or moving devices around the house until we’ve found a spot where the wi-fi actually works. Put an end to all this disruption by buying a better router, using Ethernet or investigating a good mesh wifi solution.", "when": "Future habit", "displayCategory": "Computer"}, {"category": "Decluttering Computer", "task": "Upgrade your operating system", "description": "If you’re running ancient versions of applications and operating systems, upgrading to the most up-to-date software will usually give you more functionality and a more secure, robust system.", "when": "Future habit", "displayCategory": "Computer"}, {"category": "Decluttering Computer", "task": "Buy more memory and storage", "description": "Investing in memory and storage can turn a slow computer into one that zips along. RAM is fairly cheap and many devices allow you to add it easily. Same goes for storage. If you can afford to replace your existing hard drive with solid state one (SSD), you will be particularly happy with the performance gains", "when": "Do this live", "displayCategory": "Computer"}, {"category": "Decluttering Websites & Bookmarks", "task": "Minimize tabs", "description": "Use a “read-it-later” app like Pocket or Instapaper or try OneTab, which allows you to convert all of your tab items into a list, or Todoist’s Chrome extension, which makes it easy to save web pages to a “Read Later” project. This is great for those of us who have a “tab” problem (see below).", "when": "Do this live", "displayCategory": "Websites & Bookmarks"}, {"category": "Decluttering Websites & Bookmarks", "task": "Organize bookmarks", "description": "Keep relevant bookmarks together by creating folders. Keep your bookmarks organized according to project or team.", "when": "Do this live", "displayCategory": "Websites & Bookmarks"}, {"category": "Decluttering Websites & Bookmarks", "task": "Clear out browser extensions", "description": "Browser extensions may slow down your online experience, and they can even compromise your security, since they can spy on every site you visit. It’s a good idea to disable or uninstall any you’re not using regularly. On desktop browsers this is easy to do. In Chrome, you can check your installed extensions by typing chrome://extensions into the address bar. In Safari, the list is under Safari > Preferences > Extensions. In the new Microsoft Edge browser, click the menu icon in the top right of the window and select Extensions.", "when": "Do this live", "displayCategory": "Websites & Bookmarks"}, {"category": "Reflection & Design", "task": "Design for Alternatives", "description": "Choose 3–5 offline defaults for moments when you would normally scroll: walk, stretch, read, journal, call someone, cook, draw, listen to music or simply wait. Detox works better when the empty space has somewhere meaningful to go. Set an initial prompt that can encourage you to try this", "when": "Do this live", "displayCategory": "Reflection & Design"}, {"category": "Reflection & Design", "task": "Reflection", "description": "While you’re decluttered or off your phone and social media, notice how you feel. Are you thinking differently? Are you reading more? Focusing better? What do you like about being off of social media, and what do you miss?", "when": "Reflection", "displayCategory": "Reflection & Design"}];
+const categoryOrder = ["Reflection & Design", "Documents", "Email", "Phone", "Social Media", "Computer", "Websites & Bookmarks"];
+const FULL_AUDIT = "Full Digital Detox Audit";
+const displayCategoryOrder = [FULL_AUDIT, ...categoryOrder];
+let selectedCategories = new Set();
+let deck = [];
+let pileIndex = 0, cardIndex = 0;
+let selections = new Set();
+let currentCardId = null;
+
+function idFor(c,i){ return i + "::" + c.task; }
+
+function renderCategories(){
+  const el=document.getElementById('categories');
+  el.innerHTML='';
+  displayCategoryOrder.forEach(cat=>{
+    const isAudit = cat === FULL_AUDIT;
+    const count = isAudit ? cards.length : cards.filter(c=>c.displayCategory===cat).length;
+    const div=document.createElement('div');
+    div.className='category'+(isAudit?' audit':'')+(selectedCategories.has(cat)?' selected':'');
+    div.innerHTML = isAudit
+      ? `<div class="top"><div><div class="category-title">Full Digital Detox Audit</div>
+          <div class="audit-note">Go through every card across every pile. Selecting this automatically selects every action.</div></div>
+          <div class="count">${count} cards</div><div class="check"></div></div>`
+      : `<div class="top"><div class="category-title">${esc(cat)}</div><div class="count">${count} cards</div><div class="check"></div></div>`;
+    div.onclick=()=>{
+      if(isAudit){
+        if(selectedCategories.has(FULL_AUDIT)) selectedCategories.clear();
+        else selectedCategories = new Set(displayCategoryOrder);
+      } else {
+        if(selectedCategories.has(cat)) selectedCategories.delete(cat);
+        else selectedCategories.add(cat);
+        const allPilesSelected = categoryOrder.every(x=>selectedCategories.has(x));
+        if(allPilesSelected) selectedCategories.add(FULL_AUDIT);
+        else selectedCategories.delete(FULL_AUDIT);
+      }
+      renderCategories(); updateSelectedCount();
+    };
+    el.appendChild(div);
+  });
+}
+function updateSelectedCount(){
+  const n=selectedCategories.size;
+  document.getElementById('selectedCount').textContent =
+    selectedCategories.has(FULL_AUDIT)
+      ? 'Full Digital Detox Audit selected — all '+cards.length+' cards included'
+      : n+(n===1?' pile':' piles')+' selected';
+  document.getElementById('startBtn').disabled=n===0;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+document.getElementById('allBtn').onclick=()=>{
+  if(selectedCategories.size===displayCategoryOrder.length) selectedCategories.clear();
+  else selectedCategories=new Set(displayCategoryOrder);
+  renderCategories(); updateSelectedCount();
+};
+document.getElementById('startBtn').onclick=startSession;
+
+function startSession(){
+  const activeCategories = selectedCategories.has(FULL_AUDIT)
+    ? [...categoryOrder]
+    : categoryOrder.filter(c=>selectedCategories.has(c));
+  deck=activeCategories.map(c=>cards.filter(x=>x.displayCategory===c));
+  pileIndex=0; cardIndex=0; selections=new Set(); currentCardId=null;
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('summary').classList.add('hidden');
+  document.getElementById('session').classList.remove('hidden');
+  showCard();
+}
+function showCard(){
+  const pile=deck[pileIndex], c=pile[cardIndex];
+  currentCardId=idFor(c, cards.indexOf(c));
+  document.getElementById('pileName').textContent=deck.length>0 ? (pile[0].displayCategory) : '';
+  document.getElementById('pileCounter').textContent=`Pile ${pileIndex+1} of ${deck.length}`;
+  document.getElementById('cardMeta').textContent=`Card ${cardIndex+1} of ${pile.length}`;
+  const totalDone=deck.slice(0,pileIndex).reduce((a,p)=>a+p.length,0)+cardIndex;
+  const total=deck.reduce((a,p)=>a+p.length,0);
+  document.getElementById('progressBar').style.width=(totalDone/total*100)+'%';
+  document.getElementById('chosenMeta').textContent=selections.size+' selected';
+  document.getElementById('frontKicker').textContent=c.displayCategory;
+  document.getElementById('frontTitle').textContent=c.task;
+  document.getElementById('frontDescription').textContent=c.description;
+  document.getElementById('card').classList.remove('flipped');
+  document.getElementById('selectBtn').classList.toggle('selected',selections.has(currentCardId));
+}
+document.getElementById('card').classList.toggle('flipped')}};
+
+function decide(want){
+  if(want) selections.add(currentCardId); else selections.delete(currentCardId);
+  nextCard();
+}
+document.getElementById('selectBtn').onclick=()=>decide(true);
+document.getElementById('skipBtn').onclick=()=>decide(false);
+
+function nextCard(){
+  cardIndex++;
+  if(cardIndex>=deck[pileIndex].length){
+    pileIndex++;
+    cardIndex=0;
+    if(pileIndex>=deck.length){showSummary();return;}
+  }
+  showCard();
+}
+function showSummary(){
+  document.getElementById('session').classList.add('hidden');
+  document.getElementById('summary').classList.remove('hidden');
+  const name=document.getElementById('participant').value.trim();
+  document.getElementById('summaryTitle').textContent=name ? `${name}'s action plan` : 'Your action plan';
+  const selected=cards.filter((c,i)=>selections.has(idFor(c,i)));
+  const live=selected.filter(c=>c.when==='Do this live');
+  const future=selected.filter(c=>c.when==='Future habit');
+  document.getElementById('liveCount').textContent=live.length+' selected';
+  document.getElementById('futureCount').textContent=future.length+' selected';
+  document.getElementById('liveList').innerHTML=listHtml(live);
+  document.getElementById('futureList').innerHTML=listHtml(future);
+}
+function listHtml(arr){
+  if(!arr.length) return '<div class="small">No cards selected in this section.</div>';
+  return arr.map(c=>`<div class="summary-card">
+    <strong>${esc(c.task)}</strong>
+    <span class="summary-category">${esc(c.displayCategory)}</span>
+    <p class="summary-description">${esc(c.description)}</p>
+  </div>`).join('');
+}
+document.getElementById('backSetup').onclick=()=>{
+  document.getElementById('summary').classList.add('hidden');
+  document.getElementById('setup').classList.remove('hidden');
+  renderCategories(); updateSelectedCount();
+};
+document.getElementById('printBtn').onclick=()=>window.print();
+
+renderCategories(); updateSelectedCount();
+</script>
+</body>
+</html>
